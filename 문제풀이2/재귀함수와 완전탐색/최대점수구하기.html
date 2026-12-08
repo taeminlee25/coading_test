@@ -1,0 +1,32 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>출력결과</title>
+</head>
+
+<body>
+    <script>
+        function solution(limit, score, time) {
+            let max = 0;
+
+            function dfs(index, currentScore, currentTime) {
+                if (currentTime > limit) return;
+
+                if (index === score.length) {
+                    max = Math.max(max, currentScore);
+                    return;
+                }
+                dfs(index + 1, currentScore + score[index], currentTime + time[index]) // 해당 문제를 푼다.
+                dfs(index + 1, currentScore, currentTime)// 해당 문제를 안 푼다.
+            }
+            dfs(0, 0, 0);
+            return max;
+        }
+        let ps = [10, 25, 15, 6, 7];
+        let pt = [5, 12, 8, 3, 4]
+        console.log(solution(20, ps, pt));
+    </script>
+</body>
+
+</html>
