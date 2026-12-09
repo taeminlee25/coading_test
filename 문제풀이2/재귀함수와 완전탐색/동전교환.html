@@ -1,0 +1,53 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>출력결과</title>
+</head>
+
+<body>
+    <script>
+        /**
+         * 다음과 같이 여러 단위의 동전들이 주어져 있을때 거스름돈을 가장 적은 수의 동전으로 교환
+         * 해주려면 어떻게 주면 되는가? 각 단위의 동전은 무한정 쓸 수 있다. 
+         */
+        function solution(m, coins) {
+            let minCount = Number.MAX_SAFE_INTEGER
+            let bestCase = [];
+            const tmp = []
+            const n = coins.length;
+
+            function dfs(l, sum) {
+                // 목표 금액을 초과하면 종료
+                if (sum > m) return;
+
+                // 가지치기
+                if (l >= minCount) return;
+
+                if (sum === m) {
+                    minCount = l;
+                    bestCase = [...tmp];
+                } else {
+                    // 모든 동전 종류를 하나씩 골라서 넣어보기
+                    for (let i = 0; i < n; i++) {
+                        tmp.push(coins[i]);          // 동전 추가
+                        dfs(l + 1, sum + coins[i]); // 다음 동전 고르러 가기
+                        tmp.pop(); // 초과해서 올라온 것이므로 추가한 동전 빼기
+                    }
+                }
+
+            }
+            dfs(0, 0)
+
+            return {
+                count: minCount,
+                coins: bestCase
+            };
+        }
+
+        let arr = [1, 2, 5];
+        console.log(solution(15, arr));
+    </script>
+</body>
+
+</html>
